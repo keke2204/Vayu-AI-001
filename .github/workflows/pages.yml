@@ -1,5 +1,7 @@
 name: Deploy frontend to GitHub Pages
 
+# Builds frontend/dist and publishes it through GitHub Pages.
+
 on:
   push:
     branches: [main]
