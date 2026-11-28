@@ -28,9 +28,10 @@ vayuai/
 
 The frontend is deployed automatically from `frontend/dist` by `.github/workflows/pages.yml` at
 [`https://keke2204.github.io/Vayu-AI/`](https://keke2204.github.io/Vayu-AI/). GitHub Pages is a
-static host, so it cannot run the FastAPI backend. The `/api/*` features require the backend to be
-hosted separately and connected through a production API base URL; local development continues to
-use the Vite proxy described below.
+static host, so the FastAPI backend runs separately at
+[`https://vayu-ai-api.onrender.com`](https://vayu-ai-api.onrender.com). The production build
+connects to that API through `VITE_API_BASE_URL`; local development continues to use the Vite
+proxy described below.
 
 ---
 

@@ -12,8 +12,14 @@ import type {
   RoutinePlanResponse,
 } from '../types/vayu';
 
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? '').replace(/\/$/, '');
+
+function apiUrl(path: string): string {
+  return `${API_BASE_URL}${path}`;
+}
+
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const res = await fetch(apiUrl(url), {
     headers: {
       'Content-Type': 'application/json',
       ...(init?.headers ?? {}),
