@@ -24,6 +24,14 @@ vayuai/
 
 **Data flow:** Frontend → Vite proxy (`/api/*`) → FastAPI → Open-Meteo APIs / Gemini API
 
+## GitHub Pages deployment
+
+The frontend is deployed automatically from `frontend/dist` by `.github/workflows/pages.yml` at
+[`https://keke2204.github.io/Vayu-AI/`](https://keke2204.github.io/Vayu-AI/). GitHub Pages is a
+static host, so it cannot run the FastAPI backend. The `/api/*` features require the backend to be
+hosted separately and connected through a production API base URL; local development continues to
+use the Vite proxy described below.
+
 ---
 
 ## Features

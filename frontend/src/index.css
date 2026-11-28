@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@layer base {
+  :root {
+    --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    --vayu-bg: #09100e;
+    --vayu-surface: #111b18;
+    --vayu-forest: #122820;
+    --vayu-mint: #34d399;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--vayu-bg);
+    color: #f2f6f4;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Atmospheric animations */
+@keyframes vayu-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(18px, -12px, 0) scale(1.06);
+    opacity: 0.8;
+  }
+}
+
+@keyframes vayu-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-vayu-drift {
+  animation: vayu-drift 14s ease-in-out infinite;
+}
+
+.animate-vayu-enter {
+  animation: vayu-fade-up 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-vayu-drift,
+  .animate-vayu-enter {
+    animation: none !important;
+  }
+}
+
+/* Accessible visually-hidden utility (keeps focusable skip links visible on focus) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
+  background: #34d399;
+  color: #062118;
+  font-weight: 700;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+}
+
+/* High-contrast focus-visible ring across all interactive controls */
+:where(a[href], button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}
+
+/* Validate input only after user interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+  border-color: #f87171;
+  background-color: rgba(127, 29, 29, 0.25);
+}
+
+input:user-valid,
+textarea:user-valid {
+  border-color: #34d399;
+}
+
+.error-msg {
+  display: none;
+  color: #fca5a5;
+  font-size: 0.8125rem;
+  margin-top: 0.25rem;
+}
+
+:is(input:user-invalid, select:user-invalid, textarea:user-invalid) + .error-msg {
+  display: block;
+}
+
+/* Popover styling + polyfill fallback */
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Dark atmospheric styling for Leaflet map controls */
+.leaflet-container {
+  background: #0d1714;
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #111b18;
+  color: #f2f6f4;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
